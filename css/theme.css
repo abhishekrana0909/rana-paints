@@ -644,3 +644,44 @@ main { overflow-x: clip; }
   .sv-panel__body { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .sv-panel img { transform: none; transition: none; } }
+
+/* =========================================================
+   Brands: expanding panels (cursor jis brand pe, wo khulta hai)
+   ========================================================= */
+.xp { display: flex; gap: 12px; height: 560px; }
+.xp__p { position: relative; flex: 1; min-width: 0; border-radius: 26px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 80%, #fff) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000) 100%); transition: flex 1s var(--ease), box-shadow .7s var(--ease); }
+.xp__p::after { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; border: 48px solid rgba(255,255,255,.07); right: -130px; top: -130px; pointer-events: none; }
+.xp__p.is-on { flex: 5.4; box-shadow: 0 32px 70px color-mix(in srgb, var(--c) 34%, transparent); }
+.xp__dot { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 46px; height: 46px; border-radius: 13px; background: #fff; color: var(--c); display: grid; place-items: center; transition: opacity .4s, transform .6s var(--ease); }
+.xp__dot img { max-width: 36px; max-height: 26px; object-fit: contain; }
+.xp__dot svg { width: 24px; height: 24px; }
+.xp__name { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; font-weight: 700; font-size: 1.3rem; letter-spacing: .02em; white-space: nowrap; transition: opacity .4s; }
+.xp__p:not(.is-on):hover .xp__dot { transform: translateX(-50%) scale(1.1); }
+.xp__p.is-on .xp__dot, .xp__p.is-on .xp__name { opacity: 0; }
+.xp__body { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; gap: 10px; padding: 30px 36px 34px; opacity: 0; transform: translateY(18px); pointer-events: none; transition: opacity .45s, transform .7s var(--ease); }
+.xp__p.is-on .xp__body { opacity: 1; transform: none; pointer-events: auto; transition-delay: .35s; }
+.xp__prods { display: flex; align-items: flex-end; justify-content: center; min-height: 0; padding-top: 10px; }
+.xp__prods img { height: 100%; max-height: 270px; width: auto; max-width: 52%; object-fit: contain; filter: drop-shadow(0 22px 24px rgba(0,0,0,.32)); transform: scale(.9) translateY(14px); transition: transform 1s var(--ease) .3s; }
+.xp__prods img:first-child:not(:last-child) { max-height: 210px; margin-right: -34px; transform: scale(.9) translateY(14px) rotate(-7deg); }
+.xp__p.is-on .xp__prods img { transform: none; }
+.xp__p.is-on .xp__prods img:first-child:not(:last-child) { transform: rotate(-7deg); }
+.xp__chip { display: inline-flex; align-items: center; background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 14px; box-shadow: 0 6px 18px rgba(0,0,0,.14); }
+.xp__chip img { height: 26px; width: auto; max-width: 120px; object-fit: contain; }
+.xp__text h3 { margin: 14px 0 6px; color: #fff; font-size: 1.9rem; letter-spacing: -.02em; }
+.xp__text p { margin: 0 0 18px; max-width: 440px; color: rgba(255,255,255,.9); line-height: 1.55; }
+.xp__go { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; background: #fff; color: var(--ink); font-weight: 600; font-size: .93rem; transition: transform .5s var(--ease), box-shadow .5s; }
+.xp__go svg { width: 16px; height: 16px; transition: transform .5s var(--ease); }
+.xp__p.is-on:hover .xp__go { box-shadow: 0 12px 26px rgba(0,0,0,.2); }
+.xp__p.is-on:hover .xp__go svg { transform: translateX(5px); }
+.xp__p:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .xp { flex-direction: column; height: auto; gap: 16px; }
+  .xp__p, .xp__p.is-on { flex: none; box-shadow: none; }
+  .xp__dot, .xp__name { display: none; }
+  .xp__body { position: relative; inset: auto; opacity: 1; transform: none; pointer-events: auto; grid-template-rows: 210px auto; padding: 22px 22px 26px; }
+  .xp__prods img, .xp__p .xp__prods img:first-child:not(:last-child) { transform: none; }
+  .xp__p .xp__prods img:first-child:not(:last-child) { transform: rotate(-7deg); max-height: 170px; }
+  .xp__prods img { max-height: 200px; }
+  .xp__text h3 { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .xp__p, .xp__body, .xp__prods img { transition: none; } }

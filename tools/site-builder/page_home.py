@@ -47,33 +47,34 @@ def build():
          "#d71920", "#f7e9d0", "Gold Water Shield, Concrete Plus and Suraksha Power, with home delivery."),
     ]
 
-    def brand_card(h, logo_html, desc, imgs_html, brand, bg, label):
-        return f"""      <a class="brand-card reveal" href="{h}" style="--brand:{brand};--c:{bg}" aria-label="{label}">
-        <div class="brand-card__in">
-          <div class="brand-card__stage">
-            <div class="brand-card__bg"></div>
-            <span class="brand-card__ground"></span>
-            <div class="brand-card__img">{imgs_html}</div>
-          </div>
-          <div class="brand-card__body">
-            {logo_html}
+    # Brands: lambi strips, cursor jis pe jaaye wo khul jaati hai
+    def xp_panel(k, h, logo_html, dot_html, name, desc, imgs_html, colour):
+        on = " is-on" if k == 0 else ""
+        return f"""      <a class="xp__p{on}" href="{h}" style="--c:{colour}" aria-label="{name}">
+        <span class="xp__dot">{dot_html}</span>
+        <span class="xp__name">{name}</span>
+        <div class="xp__body">
+          <div class="xp__prods">{imgs_html}</div>
+          <div class="xp__text">
+            <span class="xp__chip">{logo_html}</span>
+            <h3>{name}</h3>
             <p>{desc}</p>
-            <span class="link-arrow">Explore {label} {i('right', '2')}</span>
+            <span class="xp__go">Explore {name} {i('right', '2.2')}</span>
           </div>
         </div>
       </a>"""
 
-    bc = chr(10).join(
-        brand_card(h, f'<img class="brand-card__logo" src="{logo}" alt="{name}" loading="lazy">', desc,
-                   f'<img class="p-back" src="{ia}" alt="" loading="lazy"><img class="p-front" src="{ib}" alt="{name} products" loading="lazy">',
-                   brand, bg, name)
-        for h, logo, name, ia, ib, brand, bg, desc in brand_cards)
-    tools_imgs = ('<img class="p-back" src="images/products/spray/spray-red.svg" alt="" loading="lazy">'
-                  '<img class="p-mid" src="images/products/tools/atul-brush.svg" alt="" loading="lazy">'
-                  '<img class="p-front" src="images/products/tools/normal-roller.svg" alt="Rollers, brushes and spray paints" loading="lazy">')
-    bc += chr(10) + brand_card("tools.html", '<span class="brand-card__word">Tools &amp; More</span>',
-                              "Rollers, brushes, putty scrapers, CUBE spray paints, turpentine, curtain fittings and wall stencils.",
-                              tools_imgs, "#c8232b", "#f3e6d8", "Tools &amp; More")
+    panels = [
+        xp_panel(k, h, f'<img src="{logo}" alt="{name}" loading="lazy">', f'<img src="{logo}" alt="" loading="lazy">', name, desc,
+                 f'<img src="{ia}" alt="" loading="lazy"><img src="{ib}" alt="{name} products" loading="lazy">', brand)
+        for k, (h, logo, name, ia, ib, brand, bg, desc) in enumerate(brand_cards)]
+    tools_imgs = ('<img src="images/products/spray/spray-red.svg" alt="" loading="lazy">'
+                  '<img src="images/products/tools/atul-brush.svg" alt="" loading="lazy">'
+                  '<img src="images/products/tools/normal-roller.svg" alt="Rollers, brushes and spray paints" loading="lazy">')
+    panels.append(xp_panel(len(panels), "tools.html", '<strong>Tools &amp; More</strong>', i('roller', '1.8'), "Tools &amp; More",
+                           "Rollers, brushes, putty scrapers, CUBE spray paints, turpentine, curtain fittings and wall stencils.",
+                           tools_imgs, "#3d3530"))
+    bc = chr(10).join(panels)
 
     strip = "\n".join(f'        <a href="{h}" aria-label="{n}"><img src="{img}" alt="{n}" loading="lazy"></a>' for h, img, n, _ in BRANDS)
 
@@ -280,7 +281,7 @@ def build():
       <h2>Everything your home needs, from brands you trust</h2>
       <p>Pick a brand to see its products: interior and exterior paints, waterproofing, putty, primers and cement.</p>
     </div>
-    <div class="brands-grid">
+    <div class="xp reveal">
 {bc}
     </div>
   </div>
