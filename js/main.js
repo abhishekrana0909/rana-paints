@@ -244,19 +244,6 @@
     stepsUpdate();
   }
 
-  /* ---------- Brands: expanding panels ---------- */
-  var xps = $$(".xp__p");
-  if (xps.length) {
-    var wide = window.matchMedia("(min-width: 901px)");
-    function openX(p) { xps.forEach(function (q) { q.classList.toggle("is-on", q === p); }); }
-    xps.forEach(function (p) {
-      p.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") openX(p); });
-      p.addEventListener("focus", function () { openX(p); });
-      // touch wale bade screen pe: pehla tap kholta hai, doosra tap page pe le jaata hai
-      p.addEventListener("click", function (e) { if (wide.matches && !p.classList.contains("is-on")) { e.preventDefault(); openX(p); } });
-    });
-  }
-
   /* ---------- Services showcase: cursor le jao to photo badle ---------- */
   var sc = $(".showcase");
   if (sc) {
